@@ -17,10 +17,12 @@ namespace HotUpdate
         private List<List<cfg.Game.GameRoomConfig>> roomList = new List<List<cfg.Game.GameRoomConfig>>();
 
         bool bGuide = false;
+        bool bShowGuideAfterIdentityCard = false;
+        
         
         protected override void Awake()
         {
-            base.Awake();
+            base.Awake();   
             GetBindComponents(gameObject);
             MainUIModel.Instance.getRoomList();
 
@@ -46,7 +48,6 @@ namespace HotUpdate
         {
             base.OnEnable();
             RegisterListener();
-
             if (!CoreEntry.gAudioMgr.IsPlaying())
             {
                 CoreEntry.gAudioMgr.PlayUIMusic(47);
@@ -64,7 +65,7 @@ namespace HotUpdate
                 m_Txt_GoldNum.text = XxlCtrl.Instance.gold + "";
                 m_Txt_UserName.text = XxlCtrl.Instance.name;
                 m_Txt_Uid.text = XxlCtrl.Instance.uid;
-                m_Rect_GoldBgImage.anchoredPosition = new Vector2(130,219);
+                // m_Rect_GoldBgImage.anchoredPosition = new Vector2(130,219);
                 return;
             }
             bGuide = false;
@@ -82,6 +83,13 @@ namespace HotUpdate
                 //}
                 MainUICtrl.Instance.OpenAuthenticationPanel();
             }
+            else if (!MainUIModel.Instance.bIdentityCardShown)
+            {
+                MainUIModel.Instance.bIdentityCardShown = true;
+                IdentityCardCtrl.Instance.OpenIdentityCardPanel();
+            }
+            
+            
             //InvokeRepeating("GetOnline",30,30);
             CoreEntry.gTimeMgr.AddTimer(30f,true, GetOnline,89765);
             CoreEntry.gTimeMgr.AddTimer(1, false, RefreshRedDot, 76592);
@@ -90,7 +98,19 @@ namespace HotUpdate
             Screen.orientation = ScreenOrientation.Portrait;
      
             await System.Threading.Tasks.Task.Delay(TimeSpan.FromSeconds(0.03f));
-            if (MainUIModel.Instance.palyerData.m_i8Diamonds >=30 && GuideModel.Instance.bReachCondition(6))
+
+            long throughTimes = 0;
+            long onLineTimes = 0;
+            if (MainUIModel.Instance.n64VariableValue.Count >= 2)
+            {
+                throughTimes = ToolUtil.getServerTime() - MainUIModel.Instance.n64VariableValue[0];
+                onLineTimes = MainUIModel.Instance.n64VariableValue[1] + throughTimes;
+            }
+
+            bool isVip1OrHigher = MainUIModel.Instance.palyerData.m_i4Viplev >= 1;
+            bool hasPlayedEnough = onLineTimes >= 2400;
+
+            if ((isVip1OrHigher || hasPlayedEnough) && GuideModel.Instance.bReachCondition(6))
             {
                 bGuide = true;
                 GuideModel.Instance.SetFinish(6);
@@ -159,17 +179,14 @@ namespace HotUpdate
             CoreEntry.gEventMgr.AddListener(GameEvent.GE_ClosePanel, CloseOnePanel);
             m_Btn_Wealth.onClick.AddListener(ExchangeCardPanel);
             Message.AddListener(MessageName.REALName, HandleGuide);
+            Message.AddListener(MessageName.IDENTITY_CARD, OnIdentityCard);
         }
 
         private void CloseOnePanel(GameEvent ge, EventParameter parameter)
         {
             
         }
-
-
-
-      
-
+        
         public void UnRegisterListener()
         {
 
@@ -202,19 +219,32 @@ namespace HotUpdate
             CoreEntry.gEventMgr.RemoveListener(GameEvent.GE_ClosePanel, CloseOnePanel);
             m_Btn_Wealth.onClick.RemoveListener(ExchangeCardPanel);
             Message.RemoveListener(MessageName.REALName, HandleGuide);
+            Message.RemoveListener(MessageName.IDENTITY_CARD, OnIdentityCard);
         }
 
 
 
         private void HandleGuide()
         {
-      
-                if (GuideModel.Instance.bReachCondition(0))
-                {
-                    GuideModel.Instance.SetFinish(0);
-                    MainUICtrl.Instance.OpenGuidePanel(m_Rect_TipsBgImage2, OnGame2Btn, 0);
-                }
-       
+            if (GuideModel.Instance.bReachCondition(0))
+            {
+                bShowGuideAfterIdentityCard = true;
+                IdentityCardCtrl.Instance.OpenIdentityCardPanel();
+            }
+            // if (GuideModel.Instance.bReachCondition(0))
+            // {
+            //     GuideModel.Instance.SetFinish(0);
+            //     MainUICtrl.Instance.OpenGuidePanel(m_Rect_TipsBgImage2, OnGame2Btn, 0);
+            // }
+        }
+        private void OnIdentityCard()
+        {
+            if (bShowGuideAfterIdentityCard )
+            {
+                bShowGuideAfterIdentityCard = false;
+                GuideModel.Instance.SetFinish(0);
+                MainUICtrl.Instance.OpenGuidePanel(m_Rect_TipsBgImage2, OnGame2Btn, 0);
+            }
         }
         #endregion
 
