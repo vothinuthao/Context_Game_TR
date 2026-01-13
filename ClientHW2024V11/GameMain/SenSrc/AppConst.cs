@@ -25,7 +25,7 @@ public class AppConst
     public static string SubPackName = "SubRes";
     public static string ConfigName = "ResConfig/Rescsv.csv";
     //打进主包里名称
-    public static string SubPackArr = "";// "FortyTwoGridPack|Game602Pack";
+    public static string SubPackArr = ""; //FortyTwoGridPack|Game602Pack";  //"FortyTwoGridPack|Game602Pack|" //"Game700Pack|Game1600Pack";
     //public static string SubPackArr = "zeusPack|Game500Pack|Game600Pack|Game601Pack|Game700Pack|Game800Pack|Game900Pack|Game1000Pack|Game1100Pack|Game1200Pack|Game1300Pack|Game1400Pack|Game1500Pack|Game1600Pack";
     //public static string SubPackArr = "zeusPack|Game500Pack|Game600Pack|Game601Pack|Game700Pack|Game800Pack|Game900Pack|Game1000Pack|Game1100Pack|Game1200Pack|Game1300Pack|Game1400Pack|Game1500Pack|Game1600Pack";
 
@@ -49,4 +49,7 @@ public class AppConst
     public const string ResDataDir = "ResData/";                   //资源目录
     public const string ExtName = ".unity3d";                   //扩展名
     public const string AssetDir = "StreamingAssets";           //素材目录
+    public const string CdnUrl = "https://a.lywl2025.com/tga2/"; //CDN地址
+    public const string customer = "ta1.lywl2025.com"; //版本地址
+    public const string backstage = "https://rechargeva1.lywl2025.com";
 }

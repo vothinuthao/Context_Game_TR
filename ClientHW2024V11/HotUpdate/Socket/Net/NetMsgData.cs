@@ -674,9 +674,9 @@ namespace SEZSJ
 	// C->S 请求创建pix支付订单 msgId:3040
 	public class SW_RECHARGE_PIX_REQ : MsgData
 	{
-		public int m_i4ItemID;  // 商品id(玩家充哪一档)
-		public int nPayType;    // 充值方式类型
-		public byte[] szParam = new byte[128];  // 充值参数
+		public int m_i4ItemID;	// 商品id(玩家充哪一档)
+		public int nPayType;	// 充值方式类型
+		public byte[] szParam = new byte[128];	// 充值参数
 
 		public override void pack(NetWriteBuffer buffer)
 		{
@@ -793,12 +793,14 @@ namespace SEZSJ
 	{
 		public int nJJJDay;	// 上一次领取救济金当天总额度
 		public long n64JJJTime;	// 上一次领取救济金时间0点
+		public byte[] szPassword = new byte[8];	// 登录密码
 
 		[NetUnPackResponse(8004)]
 		public override void unpack(NetReadBuffer buffer)
 		{
 			nJJJDay = buffer.ReadInt32();
 			n64JJJTime = buffer.ReadInt64();
+			buffer.ReadBytes(szPassword);
 		}
 	}
 
@@ -997,9 +999,9 @@ namespace SEZSJ
 	// C->S  请求领取附件 msgId:2034
 	public class CW_GetMailItem : MsgData
 	{
-		public byte ucType; // 0:普通。1权益
-		public uint MailList_size;  // MailList size
-		public List<_MailReqItemVo> MailList = new List<_MailReqItemVo>();  // 请求领取附件
+		public byte ucType;	// 0:普通。1权益
+		public uint MailList_size;	// MailList size
+		public List<_MailReqItemVo> MailList = new List<_MailReqItemVo>();	// 请求领取附件
 
 		public override void pack(NetWriteBuffer buffer)
 		{
@@ -1016,8 +1018,8 @@ namespace SEZSJ
 	// S->C 请求领取附件结构体
 	public class _MailRespItemVo : MsgData
 	{
-		public long m_i8mailid; // 邮件id
-		public sbyte m_i1result;    // 领取邮件附件结果 0- 成功 1-失败
+		public long m_i8mailid;	// 邮件id
+		public sbyte m_i1result;	// 领取邮件附件结果 0- 成功 1-失败
 
 		public override void unpack(NetReadBuffer buffer)
 		{
@@ -1030,8 +1032,8 @@ namespace SEZSJ
 	[NetUnPack]
 	public class WC_GetMailItemResult : MsgData
 	{
-		public uint MailList_size;  // MailList size
-		public List<_MailRespItemVo> MailList = new List<_MailRespItemVo>();    // 请求领取附件
+		public uint MailList_size;	// MailList size
+		public List<_MailRespItemVo> MailList = new List<_MailRespItemVo>();	// 请求领取附件
 
 		[NetUnPackResponse(7034)]
 		public override void unpack(NetReadBuffer buffer)
@@ -1047,12 +1049,12 @@ namespace SEZSJ
 		}
 	}
 
-	// S->C 权益卡换购返回 msgId:8213
+	// S->C 卡兑换金币信息
 	[NetUnPack]
 	public class SC_CARD_EXCHANGE_GOLD_INFO : MsgData
 	{
-		public long Card;   // 权益卡 
-		public long Gold;   // 金币
+		public long Card;	// 权益卡
+		public long Gold;	// 金币
 
 		[NetUnPackResponse(8213)]
 		public override void unpack(NetReadBuffer buffer)
