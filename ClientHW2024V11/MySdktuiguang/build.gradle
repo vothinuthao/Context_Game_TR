@@ -2,7 +2,7 @@
 buildscript {
     repositories {
         google()
-        jcenter()
+        // jcenter() // Deprecated - commented out
         mavenCentral()
         maven {
             url 'https://artifact.bytedance.com/repository/Volcengine/'
@@ -22,7 +22,7 @@ allprojects {
             url 'https://artifact.bytedance.com/repository/Volcengine/'
         }
         google()
-        jcenter()
+        // jcenter() // Deprecated - commented out
         mavenCentral()
 
     }

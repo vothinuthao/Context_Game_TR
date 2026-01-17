@@ -45,18 +45,21 @@ namespace HotUpdate
             {
                 SdkCtrl.Instance.perMission();
             }
+
+          
             //else
             //{
             //    MainPanelMgr.Instance.ShowDialog("PrivacyTipPanel");
             //}
 
-           
+
         }
         public void changeAccount(int value)
         {
             if (value <= 0) return;
             var code = ToolUtil.GetRandomCode(12);
             var hash = ToolUtil.HMACSHA1(code, LoginCtrl.pwdKey);
+            LoginCtrl.Instance.loginType = 0; // Guest login
             LoginCtrl.Instance.SendReqcLogin("", "", "", 101, 0, 0, code, hash, "", "3.0.1", 1 + "", "", "", "", "HWCNDY2_" + SystemInfo.deviceUniqueIdentifier + value);
         }
 
@@ -71,14 +74,10 @@ namespace HotUpdate
             m_Btn_Yinsi.onClick.RemoveListener(OnYinsiBtn);
             m_Btn_Comece.onClick.RemoveListener(OnComeceBtn);
             m_Btn_Comece1.onClick.RemoveListener(OnComece1Btn);
-
+            m_Btn_Comece2.onClick.RemoveListener(OnComece2Btn);
+            
             m_Tog_Btn.onValueChanged.RemoveListener(onValueChange);
             Message.RemoveListener<string>(MessageName.WX_LOGIN_CALLBACK, OnWxCallBack);
-        }
-
-        protected override void Update()
-        {
-            base.Update();
         }
 
 
@@ -91,7 +90,7 @@ namespace HotUpdate
             m_Btn_Yinsi.onClick.AddListener(OnYinsiBtn);
             m_Btn_Comece.onClick.AddListener(OnComeceBtn);
             m_Btn_Comece1.onClick.AddListener(OnComece1Btn);
-            
+            m_Btn_Comece2.onClick.AddListener(OnComece2Btn);
             m_Tog_Btn.onValueChanged.AddListener(onValueChange);
             Message.AddListener<string>(MessageName.WX_LOGIN_CALLBACK, OnWxCallBack);
         }
@@ -189,11 +188,17 @@ namespace HotUpdate
             else {
                 var code = ToolUtil.GetRandomCode(12);
                 var hash = ToolUtil.HMACSHA1(code, LoginCtrl.pwdKey);
+                LoginCtrl.Instance.loginType = 0; // Guest login
                 LoginCtrl.Instance.SendReqcLogin("", "", "", 101, 0, 0, code, hash, "", "3.0.1", LoginCtrl.Instance.channelId + "", "", "", "", "HWCNDY37_" + SystemInfo.deviceUniqueIdentifier);
+                // LoginCtrl.Instance.SendReqcLogin("", "", "", 101, 0, 0, code, hash, "", "3.0.1", LoginCtrl.Instance.channelId + "", "", "", "", "HWCNDY34_4490105bca9a7f4f8696a6a6d17dc26a1e9997f6f");
 
             }
 
 
+        }
+        public void OnComece2Btn()
+        {
+            OnLoginBtn();
         }
 
         public void OnComeceBtn()
@@ -213,16 +218,15 @@ namespace HotUpdate
                 SdkCtrl.Instance.perMission();
                 return;
             }
-             SdkCtrl.Instance.WxLogin();
-         /*   var code = ToolUtil.GetRandomCode(12);
-            var hash = ToolUtil.HMACSHA1(code, LoginCtrl.pwdKey);
-            LoginCtrl.Instance. SendReqcLogin("", "", "", 101, 0, 0, code, hash, "", "3.0.1", LoginCtrl.Instance.channelId + "", "", "", "", SystemInfo.deviceUniqueIdentifier);*/
+            SdkCtrl.Instance.WxLogin();
+            // var code = ToolUtil.GetRandomCode(12);
+            // var hash = ToolUtil.HMACSHA1(code, LoginCtrl.pwdKey);
+            // LoginCtrl.Instance. SendReqcLogin("", "", "", 101, 0, 0, code, hash, "", "3.0.1", LoginCtrl.Instance.channelId + "", "", "", "", SystemInfo.deviceUniqueIdentifier);
 
         }
         public void onValueChange(bool isOn)
         {
             CoreEntry.gAudioMgr.PlayUISound(46);
-
             if (isOn)
             {
                 SdkCtrl.Instance.perMission();

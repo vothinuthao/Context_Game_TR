@@ -454,7 +454,8 @@ namespace HotUpdate
             MainUIModel.Instance.GetAlsmCondition();
             Debug.LogError($"phone:{Encoding.Default.GetString(data.m_szPhone)}");
             MainUIModel.Instance.IsBindPhone(data.m_szPhone);
-
+            // MainUIModel.Instance.bIdentityCardShown = false;
+            
             for (int i = 0; i < (int)EHumanRewardBits.E_Reward_Max; i++)
             {
                 MainUIModel.Instance.palyerState.Add((EHumanRewardBits)i, ToolUtil.ValueByBit(data.m_i4FlagBits, i));
@@ -1101,7 +1102,6 @@ namespace HotUpdate
             {
                 Debug.LogError("认证成功！");
                 ToolUtil.FloattingText("认证成功", MainPanelMgr.Instance.GetPanel("MainUIPanel").gameObject.transform);
-         
             }
             else if (data.m_i1Ret == 2)
             {
@@ -1465,9 +1465,6 @@ namespace HotUpdate
         {
             MainPanelMgr.Instance.Close("AuthenticationPanel");
         }
-
-
-
 
         #endregion
 
